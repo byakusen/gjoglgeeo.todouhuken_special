@@ -2023,6 +2023,70 @@ header.title .sub {
 /* === 記録モード === */
 .app.records-mode .layout { display: none; }
 
+/* === カレンダー === */
+.app.calendar-mode .layout { display: none; }
+#calendar-wrap { display: none; margin: 8px auto 80px; max-width: 640px; }
+#calendar-wrap.show { display: block; animation: calFadeIn 0.3s ease; }
+@keyframes calFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cal-card {
+  background: var(--bg-paper); border: 4px solid var(--ink); border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink); padding: 18px;
+}
+.cal-best-title { font-size: 17px; font-weight: 900; margin: 2px 2px 10px; }
+.cal-best-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 6px; }
+.cal-best-cell { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 8px; text-align: center; box-shadow: 2px 2px 0 var(--ink); }
+.cal-best-cell .bl { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.cal-best-cell .bs { font-size: 26px; font-weight: 900; color: var(--accent); line-height: 1.2; }
+.cal-best-cell .bs small { font-size: 14px; color: var(--ink); }
+.cal-best-cell .bt { font-size: 12px; font-weight: 700; color: #6b6557; min-height: 15px; }
+.cal-legend {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  background: #fff3b0; border: 2px dashed #c89b3c; border-radius: 12px; padding: 8px;
+  margin: 12px 0 4px; font-size: 14px; font-weight: 700;
+}
+.cal-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.cal-lmk { font-size: 20px; line-height: 1; }
+.cal-lmk img { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
+.cal-title { font-size: 22px; font-weight: 900; }
+.cal-nav-btn {
+  font: inherit; font-size: 18px; font-weight: 800; background: #fff; color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 10px; padding: 4px 14px; cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.cal-nav-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.cal-week-row, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-week-row { margin-bottom: 4px; }
+.cal-week-cell { text-align: center; font-size: 14px; font-weight: 800; padding: 4px 0; }
+.cal-grid { gap: 5px; }
+.cal-day {
+  font: inherit; border-radius: 10px; min-height: 60px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; color: var(--ink); padding: 2px;
+  background: #fff; border: 2px solid #ddd5c0; cursor: pointer;
+}
+.cal-day .num { font-size: 13px; font-weight: 700; }
+.cal-day .mark-img { width: 30px; height: 30px; object-fit: contain; }
+.cal-day .mark { font-size: 24px; line-height: 1; font-weight: 800; }
+.cal-day .blank { min-height: 24px; }
+.cal-day.today { background: #fff8d6; }
+.cal-day.sel { border: 3px solid var(--accent); }
+.cal-detail {
+  margin-top: 12px; font-size: 16px; background: #eef4f8; border: 2px solid #c9d8e2;
+  border-radius: 12px; padding: 10px 12px; min-height: 24px; line-height: 1.9;
+}
+.cal-detail .drow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cal-detail .drow + .drow { border-top: 1px dashed #c9d8e2; }
+.cal-detail .dv { font-weight: 800; }
+.cal-detail .dt { color: #6b6557; font-weight: 700; font-size: 13px; margin-left: 6px; }
+.cal-note { font-size: 12px; color: #6b6557; margin: 10px 2px 0; }
+@media (max-width: 600px) {
+  .cal-card { padding: 12px; }
+  .cal-day { min-height: 48px; }
+  .cal-day .mark-img { width: 24px; height: 24px; }
+  .cal-day .mark { font-size: 20px; }
+  .cal-detail { font-size: 14px; }
+}
+
 #records-wrap {
   display: none;
   background: var(--bg-paper);
@@ -2170,6 +2234,21 @@ header.title .sub {
 .puzzle-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
 .puzzle-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
 .puzzle-btn.primary { background: #ffe9a8; }
+/* 県境 ON/OFF トグルスイッチ */
+.puzzle-btn.border-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.border-toggle .bt-switch {
+  position: relative; width: 44px; height: 24px; border-radius: 999px;
+  background: #cfcabd; border: 2px solid var(--ink); transition: background 0.2s;
+  flex: 0 0 auto;
+}
+.border-toggle .bt-knob {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--ink); box-sizing: border-box; transition: left 0.2s;
+}
+.border-toggle.on .bt-switch { background: #6cbf5a; }
+.border-toggle.on .bt-knob { left: 22px; }
+.border-toggle .bt-state { min-width: 2.4em; text-align: left; color: #8a8576; }
+.border-toggle.on .bt-state { color: #2f8a2a; }
 
 /* パズル本体エリア：地図（左/上）＋ピース置き場（右/下） */
 .puzzle-stage {
@@ -2264,11 +2343,11 @@ header.title .sub {
 }
 .puzzle-piece.dragging {
   cursor: grabbing;
-  z-index: 1000;
+  z-index: 1000 !important;
   filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
 }
 .puzzle-piece.snapping {
-  z-index: 1000;
+  z-index: 1000 !important;
   filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
 }
 .puzzle-piece.placed-piece {
@@ -2287,6 +2366,22 @@ header.title .sub {
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
+/* つかみやすさ：ピースの四角い透明部分は反応させず、県の形（＋まわり少し）と県名でつかむ */
+.puzzle-piece { pointer-events: none; }
+.puzzle-piece .piece-shape path,
+.puzzle-piece .piece-shape polygon { pointer-events: fill; cursor: grab; }
+.puzzle-piece .piece-hit path,
+.puzzle-piece .piece-hit polygon {
+  fill: none; stroke: transparent; stroke-width: 18px;
+  vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: grab;
+}
+.puzzle-piece:hover .piece-shape path,
+.puzzle-piece:hover .piece-shape polygon { fill: #d3ebbd; }
+.puzzle-piece.dragging .piece-shape path,
+.puzzle-piece.dragging .piece-shape polygon { fill: #ffe08a; cursor: grabbing; }
+.puzzle-piece.placed-piece *,
+.puzzle-stage.ta-waiting .puzzle-piece *,
+.puzzle-stage.kiki-over .puzzle-piece * { pointer-events: none !important; }
 .puzzle-piece .piece-label {
   position: absolute;
   left: 50%;
@@ -2299,7 +2394,8 @@ header.title .sub {
   padding: 1px 5px;
   border-radius: 4px;
   white-space: nowrap;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: grab;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff;
 }
 
@@ -3608,6 +3704,7 @@ header.title .sub {
     <button class="main-tab-btn" data-group="hatten">🚀 発展問題</button>
     <button class="main-tab-btn" data-group="game">🎮 ゲーム</button>
     <button class="main-tab-btn" data-group="kiroku">📊 記録</button>
+    <button class="main-tab-btn" data-group="calendar">📅 カレンダー</button>
   </div>
 
   <div class="modes">
@@ -3627,6 +3724,7 @@ header.title .sub {
     <button class="mode-btn" data-group="game" data-mode="memory">🎴 しんけいすいじゃく</button>
     <button class="mode-btn" data-group="game" data-mode="route">🗺️ ルートさがし</button>
     <button class="mode-btn" data-group="kiroku" data-mode="records">📊 記録</button>
+    <button class="mode-btn" data-group="calendar" data-mode="calendar">📅 カレンダー</button>
   </div>
 
   <div class="layout">
@@ -4699,7 +4797,7 @@ header.title .sub {
     <div class="puzzle-timer" id="puzzle-timer" style="display:none">⏱ 00:00</div>
     <div class="puzzle-controls">
       <button class="puzzle-btn" id="puzzle-ta-start-btn" style="display:none">▶ スタート</button>
-      <button class="puzzle-btn" id="puzzle-border-btn">🗾 県境：なし</button>
+      <button class="puzzle-btn border-toggle on" id="puzzle-border-btn" aria-pressed="true"><span>🗾 県境</span><span class="bt-switch"><span class="bt-knob"></span></span><span class="bt-state">ON</span></button>
       <button class="puzzle-btn" id="puzzle-shuffle-btn">🔀 シャッフル</button>
       <button class="puzzle-btn primary" id="puzzle-reset-btn">🔄 はじめから</button>
     </div>
@@ -4800,6 +4898,30 @@ header.title .sub {
   </div>
   <div class="records-body" id="records-body">
     <!-- JS で動的に挿入 -->
+  </div>
+</div>
+
+<!-- カレンダー ラッパー -->
+<div id="calendar-wrap">
+  <div class="cal-card">
+    <div class="cal-best-title">🏆 じこベスト（きょうまでの さいこう記録）</div>
+    <div class="cal-best-grid" id="cal-best-grid"></div>
+
+    <div class="cal-legend">
+      <span><span class="cal-lmk" id="cal-leg-hana"></span>はなまる＝8わり いじょう</span>
+      <span><span class="cal-lmk" style="color:#2f8a2a">◯</span>5わり いじょう</span>
+      <span><span class="cal-lmk" style="color:#e8892b">△</span>5わり みまん</span>
+    </div>
+
+    <div class="cal-head">
+      <button class="cal-nav-btn" id="cal-prev">◀</button>
+      <div class="cal-title" id="cal-title"></div>
+      <button class="cal-nav-btn" id="cal-next">▶</button>
+    </div>
+    <div class="cal-week-row" id="cal-week-row"></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-detail" id="cal-detail"></div>
+    <p class="cal-note">きろくされるもの：📝都道府県テスト／🔷形当てクイズ（47県一周チャレンジ）／🗺️ルートさがし</p>
   </div>
 </div>
 
@@ -5435,6 +5557,7 @@ function applyMode() {
   app.classList.toggle("sugoroku-mode", state.mode === "sugoroku");
   app.classList.toggle("puzzle-mode", state.mode === "puzzle");
   app.classList.toggle("records-mode", state.mode === "records");
+  app.classList.toggle("calendar-mode", state.mode === "calendar");
   app.classList.toggle("kanji-mode", state.mode === "kanji");
   app.classList.toggle("conquest-mode", state.mode === "conquest");
   app.classList.toggle("flash-mode", state.mode === "flash");
@@ -5470,6 +5593,8 @@ function applyMode() {
   document.getElementById("puzzle-wrap").classList.toggle("show", state.mode === "puzzle");
   // 記録モード用ラッパーの表示
   document.getElementById("records-wrap").classList.toggle("show", state.mode === "records");
+  // カレンダー用ラッパーの表示
+  document.getElementById("calendar-wrap").classList.toggle("show", state.mode === "calendar");
   // しんけいすいじゃく用ラッパーの表示
   document.getElementById("memory-wrap").classList.toggle("show", state.mode === "memory");
 
@@ -5513,6 +5638,10 @@ function applyMode() {
   // 記録モードに切り替わったら記録を描画
   if (state.mode === "records") {
     if (typeof renderRecords === "function") renderRecords();
+  }
+  // カレンダーに切り替わったら今日を選んで描画
+  if (state.mode === "calendar") {
+    if (typeof openCalendar === "function") openCalendar();
   }
 
   // 漢字さがしモードから離れたらタイマー停止＆状態リセット表示
@@ -6643,6 +6772,8 @@ function finishShapeChallenge() {
   const s = state.shape;
   s.active = false;
   s.current = null;
+
+  calRecord("shape47", s.correct);
 
   // ベストスコア更新
   const isNewBest = s.correct > s.bestScore;
@@ -8935,6 +9066,10 @@ function createPieceElement(pref, srcEl, prefTransform, bbox, mainShapes) {
   mainShapes.forEach(child => {
     innerG.appendChild(child.cloneNode(true));
   });
+  // つかみやすくするための見えない当たり判定（形のまわりを少し広げる）
+  const hitG = innerG.cloneNode(true);
+  hitG.setAttribute("class", "piece-hit");
+  outerG.appendChild(hitG);
   outerG.appendChild(innerG);
   svgEl.appendChild(outerG);
   pieceDiv.appendChild(svgEl);
@@ -8965,8 +9100,21 @@ function layoutPiecesRandomly() {
   // puzzleBoardSvg の preserveAspectRatio="xMidYMid meet" のため、min(boardW, boardH) / 1000 が実描画スケール
   const mapScale = Math.min(boardRect.width, boardRect.height) / 1000;
 
+  // 重なりが少なくなる場所をえらぶ（大きい県から順に、いくつか候補をためして いちばん重ならない所へ）
+  const usedRects = [];
+  const overlapArea = (x, y, w, h) => {
+    let sum = 0;
+    usedRects.forEach(r => {
+      const ox = Math.min(x + w, r.x + r.w) - Math.max(x, r.x);
+      const oy = Math.min(y + h, r.y + r.h) - Math.max(y, r.y);
+      if (ox > 0 && oy > 0) sum += ox * oy;
+    });
+    return sum;
+  };
+  const layoutOrder = puzzleState.pieces.slice().sort((a, b) => (b.bbox.width * b.bbox.height) - (a.bbox.width * a.bbox.height));
+
   // 各ピースの表示サイズも mapScale を使って合わせる（地図と同じ縮尺）
-  puzzleState.pieces.forEach(p => {
+  layoutOrder.forEach(p => {
     if (p.placed) return;
     const w = p.bbox.width * mapScale;
     const h = p.bbox.height * mapScale;
@@ -8978,10 +9126,19 @@ function layoutPiecesRandomly() {
     const margin = 6;
     const maxX = Math.max(margin, trayRect.width - w - margin);
     const maxY = Math.max(margin + 30, trayRect.height - h - margin);  // 上のタイトル分
-    const x = margin + Math.random() * (maxX - margin);
-    const y = margin + 30 + Math.random() * (maxY - margin - 30);
+    let x = 0, y = 0, bestOv = Infinity;
+    for (let t = 0; t < 40; t++) {
+      const cx = margin + Math.random() * (maxX - margin);
+      const cy = margin + 30 + Math.random() * (maxY - margin - 30);
+      const ov = overlapArea(cx, cy, w, h);
+      if (ov < bestOv) { bestOv = ov; x = cx; y = cy; }
+      if (ov === 0) break;
+    }
+    usedRects.push({ x, y, w, h });
     p.el.style.left = x + "px";
     p.el.style.top = y + "px";
+    // 小さい県ほど上に重ねる（大きい県の下にかくれてつかめない、をふせぐ）
+    p.el.style.zIndex = String(Math.max(1, 200 - Math.round(Math.sqrt(w * h) / 2)));
 
     // トレイ内に配置
     if (p.el.parentElement !== puzzleTray) {
@@ -9223,8 +9380,10 @@ document.getElementById("puzzle-shuffle-btn").addEventListener("click", () => {
 const puzzleBorderBtn = document.getElementById("puzzle-border-btn");
 function updateBorderBtnLabel() {
   const isNoBorder = puzzleBoardSvg.classList.contains("no-borders");
-  // ボタンには「押した後の状態」を表示する
-  puzzleBorderBtn.textContent = isNoBorder ? "🗾 県境：あり" : "🗾 県境：なし";
+  // トグルスイッチ：県境が見えているとき ON
+  puzzleBorderBtn.classList.toggle("on", !isNoBorder);
+  puzzleBorderBtn.setAttribute("aria-pressed", isNoBorder ? "false" : "true");
+  puzzleBorderBtn.querySelector(".bt-state").textContent = isNoBorder ? "OFF" : "ON";
 }
 puzzleBorderBtn.addEventListener("click", () => {
   // タイムアタック中は変えさせない（記録の公平性のため）
@@ -10395,6 +10554,7 @@ function finishKentest() {
   kentest.wrongCodes = Array.from(wrongMap.keys());
 
   saveKentestBest();
+  calRecord("kentest", kentest.answers.filter(a => a.ok).length * KENTEST_POINT, kentest.usedMs);
   renderKentestResult(wrongMap);
   showKentestScreen("result");
 
@@ -10702,6 +10862,180 @@ document.getElementById("kentest-redo-result-btn").addEventListener("click", bac
 document.getElementById("kentest-redo-again-btn").addEventListener("click", () => startKentestRedo(kentest.redoWrong));
 document.getElementById("kentest-redo-test-btn").addEventListener("click", startKentest);
 
+// ==========================================================================
+// === 📅 カレンダー（その日の チャレンジ結果） ===============================
+// ==========================================================================
+const CAL_KEY = "calendarRecords";
+const CAL_IMG_HANA = "https://raw.githubusercontent.com/byakusen/hanamaru/main/hanamaru.png";
+// 記録する チャレンジ（max＝満点）
+const CAL_KINDS = {
+  kentest:      { ic: "📝", name: "都道府県テスト",           max: 100, star: false },
+  shape47:      { ic: "🔷", name: "形当て 47県一周",          max: 47,  star: false },
+  route_easy:   { ic: "🗺️", name: "ルートさがし かんたん",    max: 15,  star: true },
+  route_normal: { ic: "🗺️", name: "ルートさがし ふつう",      max: 15,  star: true },
+  route_hard:   { ic: "🗺️", name: "ルートさがし むずかしい",  max: 15,  star: true },
+};
+const CAL_ORDER = ["kentest", "shape47", "route_easy", "route_normal", "route_hard"];
+const calPad = n => String(n).padStart(2, "0");
+const calDateKey = d => `${d.getFullYear()}-${calPad(d.getMonth() + 1)}-${calPad(d.getDate())}`;
+const calFmtMs = ms => `${Math.floor(ms / 60000)}分${Math.floor(ms % 60000 / 1000)}秒`;
+
+function loadCal() {
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem(CAL_KEY) || "null"); } catch (e) {}
+  if (!c || typeof c !== "object") c = {};
+  if (!c.days) c.days = {};
+  if (!c.best) c.best = {};
+  return c;
+}
+function saveCal(c) {
+  try { localStorage.setItem(CAL_KEY, JSON.stringify(c)); } catch (e) {}
+}
+// 2つの記録をくらべて よいほう（点が高いほう、同じ点なら時間が短いほう）
+function calBetter(a, b) {
+  if (!a) return b;
+  if (b.score !== a.score) return b.score > a.score ? b : a;
+  if (b.ms != null && (a.ms == null || b.ms < a.ms)) return b;
+  return a;
+}
+// チャレンジが終わったときに よぶ
+function calRecord(kind, score, ms) {
+  if (!CAL_KINDS[kind]) return;
+  const c = loadCal();
+  const key = calDateKey(new Date());
+  const day = c.days[key] || (c.days[key] = {});
+  const entry = { score: score, ms: (ms != null ? ms : null) };
+  const old = day[kind];
+  const tries = (old && old.tries ? old.tries : 0) + 1;
+  const better = calBetter(old ? { score: old.score, ms: old.ms } : null, entry);
+  day[kind] = { score: better.score, ms: better.ms, tries: tries };
+  c.best[kind] = calBetter(c.best[kind] || null, entry);
+  saveCal(c);
+}
+// その日の いちばん よい「わり合い」（0〜1）
+function calDayBestRate(day) {
+  let best = null;
+  CAL_ORDER.forEach(k => {
+    if (!day[k]) return;
+    const r = day[k].score / CAL_KINDS[k].max;
+    best = best == null ? r : Math.max(best, r);
+  });
+  return best;
+}
+function calScoreText(kind, rec) {
+  const info = CAL_KINDS[kind];
+  return info.star ? `⭐${rec.score} / ${info.max}` : `${rec.score}点 / ${info.max}`;
+}
+function calMarkNode(rate) {
+  if (rate >= 0.8) {
+    const img = document.createElement("img");
+    img.className = "mark-img"; img.src = CAL_IMG_HANA; img.alt = "はなまる";
+    img.onerror = () => { const s = document.createElement("span"); s.className = "mark"; s.textContent = "💮"; img.replaceWith(s); };
+    return img;
+  }
+  const s = document.createElement("span"); s.className = "mark";
+  if (rate >= 0.5) { s.style.color = "#2f8a2a"; s.textContent = "◯"; }
+  else { s.style.color = "#e8892b"; s.textContent = "△"; }
+  return s;
+}
+
+const calView = { y: 0, m: 0, sel: null };
+function openCalendar() {
+  const now = new Date();
+  calView.y = now.getFullYear(); calView.m = now.getMonth(); calView.sel = now.getDate();
+  renderCalendar();
+}
+function moveCalMonth(d) {
+  calView.m += d;
+  if (calView.m < 0) { calView.m = 11; calView.y--; }
+  if (calView.m > 11) { calView.m = 0; calView.y++; }
+  calView.sel = null;
+  renderCalendar();
+}
+document.getElementById("cal-prev").addEventListener("click", () => moveCalMonth(-1));
+document.getElementById("cal-next").addEventListener("click", () => moveCalMonth(1));
+
+function renderCalBest(c) {
+  const leg = document.getElementById("cal-leg-hana");
+  leg.innerHTML = "";
+  const li = document.createElement("img"); li.src = CAL_IMG_HANA; li.alt = "はなまる";
+  li.onerror = () => { leg.textContent = "💮"; };
+  leg.appendChild(li);
+
+  const g = document.getElementById("cal-best-grid");
+  g.innerHTML = "";
+  CAL_ORDER.forEach(k => {
+    const info = CAL_KINDS[k], b = c.best[k];
+    const cell = document.createElement("div");
+    cell.className = "cal-best-cell";
+    let html = `<div class="bl">${info.ic} ${info.name}</div>`;
+    if (!b) html += `<div class="bs"><small>まだ記録なし</small></div><div class="bt"></div>`;
+    else {
+      html += info.star
+        ? `<div class="bs">⭐${b.score}<small> / ${info.max}</small></div>`
+        : `<div class="bs">${b.score}<small>点 / ${info.max}</small></div>`;
+      html += `<div class="bt">${b.ms != null ? calFmtMs(b.ms) : ""}</div>`;
+    }
+    cell.innerHTML = html;
+    g.appendChild(cell);
+  });
+}
+
+function renderCalendar() {
+  const c = loadCal();
+  renderCalBest(c);
+  const y = calView.y, m = calView.m;
+  document.getElementById("cal-title").textContent = `${y}年 ${m + 1}月`;
+  const wr = document.getElementById("cal-week-row");
+  wr.innerHTML = "";
+  ["日", "月", "火", "水", "木", "金", "土"].forEach((w, i) => {
+    const cell = document.createElement("div");
+    cell.className = "cal-week-cell"; cell.textContent = w;
+    cell.style.color = i === 0 ? "#d44b3a" : i === 6 ? "#2a6a8f" : "#2b2b2b";
+    wr.appendChild(cell);
+  });
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+  for (let i = 0; i < first; i++) grid.appendChild(document.createElement("div"));
+  const tKey = calDateKey(new Date());
+  for (let d = 1; d <= days; d++) {
+    const k = `${y}-${calPad(m + 1)}-${calPad(d)}`, day = c.days[k];
+    const btn = document.createElement("button");
+    btn.className = "cal-day" + (k === tKey ? " today" : "") + (calView.sel === d ? " sel" : "");
+    const num = document.createElement("span"); num.className = "num"; num.textContent = d;
+    btn.appendChild(num);
+    const rate = day ? calDayBestRate(day) : null;
+    if (rate != null) btn.appendChild(calMarkNode(rate));
+    else { const b = document.createElement("span"); b.className = "blank"; btn.appendChild(b); }
+    btn.addEventListener("click", () => { calView.sel = d; renderCalendar(); });
+    grid.appendChild(btn);
+  }
+  renderCalDetail(c);
+}
+
+function renderCalDetail(c) {
+  const det = document.getElementById("cal-detail");
+  const y = calView.y, m = calView.m, d = calView.sel;
+  if (d == null) { det.textContent = "日にちを タップすると その日の きろくが 見られるよ"; return; }
+  const day = c.days[`${y}-${calPad(m + 1)}-${calPad(d)}`];
+  const isToday = calDateKey(new Date()) === `${y}-${calPad(m + 1)}-${calPad(d)}`;
+  if (!day || calDayBestRate(day) == null) {
+    det.textContent = `${m + 1}月${d}日は ${isToday ? "まだ" : ""} ちょうせんしていないよ`;
+    return;
+  }
+  let rows = `<div class="drow"><div><b>${m + 1}月${d}日</b>${isToday ? "（きょう）" : ""}の きろく</div></div>`;
+  CAL_ORDER.forEach(k => {
+    const r = day[k];
+    if (!r) return;
+    const info = CAL_KINDS[k];
+    const t = r.ms != null ? `<span class="dt">${calFmtMs(r.ms)}</span>` : "";
+    const tr = r.tries > 1 ? `<span class="dt">${r.tries}回ちょうせん</span>` : "";
+    rows += `<div class="drow"><div>${info.ic} ${info.name}</div><div class="dv">${calScoreText(k, r)}${t}${tr}</div></div>`;
+  });
+  det.innerHTML = rows;
+}
+
 // === 大タブ（覚える・発展問題・ゲーム・記録）の切替 ===
 document.querySelectorAll(".main-tab-btn").forEach(tab => {
   tab.addEventListener("click", () => {
@@ -10709,8 +11043,8 @@ document.querySelectorAll(".main-tab-btn").forEach(tab => {
     document.querySelectorAll(".main-tab-btn").forEach(t => t.classList.toggle("active", t === tab));
     const modeBtns = document.querySelectorAll(".mode-btn");
     modeBtns.forEach(b => b.classList.toggle("group-hidden", b.dataset.group !== group));
-    // 記録は小タブなし
-    document.querySelector(".modes").classList.toggle("group-hidden", group === "kiroku");
+    // 記録・カレンダーは小タブなし
+    document.querySelector(".modes").classList.toggle("group-hidden", group === "kiroku" || group === "calendar");
     // グループの最初の小タブを開く
     const first = document.querySelector('.mode-btn[data-group="' + group + '"]');
     if (first) first.click();
@@ -12493,6 +12827,7 @@ function finishRoute() {
   setViewBox(REGION_VIEWBOXES["全国"]);
   const total = route.totalStars;
   const max = ROUTE_TOTAL * 3;
+  calRecord("route_" + route.level, total);
   document.getElementById("route-result-title").textContent = `🎉 ${ROUTE_LEVELS[route.level].label} 5問 クリア！`;
   document.getElementById("route-result-score").textContent = total;
   document.getElementById("route-result-stars").textContent = "⭐".repeat(Math.round(total / max * 5)) || "☆";
